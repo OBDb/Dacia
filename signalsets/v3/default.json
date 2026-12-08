@@ -36,8 +36,7 @@
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B04"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
-    {"id": "DACIA_VSS",     "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B06"}, "freq": 1,
   "signals": [
@@ -292,8 +291,8 @@
     {"id": "DACIA_12_V_AFTER_IGN",      "path": "Engine",    "fmt": {"bix": 27,  "len": 1,  "max": 1,                             "unit": "offon"             }, "name": "+ 12 v after ignition"},
     {"id": "DACIA_DRIVER_S_SEAT_BELT",  "path": "Seatbelts", "fmt": {"bix": 32,  "len": 1,  "max": 1,                             "unit": "offon"             }, "name": "Driver's seat belt switch"},
     {"id": "DACIA_OIL_P_SWITCH",        "path": "Engine",    "fmt": {"bix": 34,  "len": 1,  "max": 1,                             "unit": "scalar"            }, "name": "Oil pressure switch"},
-    {"id": "DACIA_RPM_743",             "path": "Movement",  "fmt": {"bix": 56,  "len": 16, "max": 65535,                         "unit": "rpm"               }, "name": "Engine speed"},
-    {"id": "DACIA_VSS_743",             "path": "Movement",  "fmt": {"bix": 72,  "len": 16, "max": 65535,                         "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "DACIA_RPM_743",             "path": "Movement",  "fmt": {"bix": 56,  "len": 16, "max": 65535,                         "unit": "rpm"               }, "name": "Engine speed",              "suggestedMetric": "engineSpeed"},
+    {"id": "DACIA_VSS_743",             "path": "Movement",  "fmt": {"bix": 72,  "len": 16, "max": 65535,                         "unit": "kilometersPerHour" }, "name": "Vehicle speed",             "suggestedMetric": "speed"},
     {"id": "DACIA_WATER_T_743",         "path": "Engine",    "fmt": {"bix": 120, "len": 8,  "max": 215,   "min": -40, "add": -40, "unit": "celsius"           }, "name": "Water temperature"}
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "11"}, "freq": 1,
@@ -303,7 +302,7 @@
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "12"}, "freq": 30,
   "signals": [
-    {"id": "DACIA_FLI",                  "path": "Fuel", "fmt": {"bix": 16,  "len": 16, "max": 655,   "div": 100, "unit": "liters" }, "name": "Fuel level"},
+    {"id": "DACIA_FLI",                  "path": "Fuel", "fmt": {"bix": 16,  "len": 16, "max": 655,   "div": 100, "unit": "liters" }, "name": "Fuel level",                          "suggestedMetric": "fuelTankLevel"},
     {"id": "DACIA_FUEL_GAUGE_RESISTOR",  "path": "Fuel", "fmt": {"bix": 48,  "len": 16, "max": 65535,             "unit": "ohms"   }, "name": "Fuel gauge resistor"},
     {"id": "DACIA_FUEL_USED_SINCE_ADAC", "path": "Fuel", "fmt": {"bix": 112, "len": 16, "max": 3276,  "div": 20,  "unit": "liters" }, "name": "Fuel used since trip computer reset"},
     {"id": "DACIA_FUEL_FLOW_V2",         "path": "Fuel", "fmt": {"bix": 128, "len": 8,  "max": 255,               "unit": "liters" }, "name": "Fuel flow"}
@@ -352,8 +351,8 @@
   "signals": [
     {"id": "DACIA_ODO_KM",       "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                "unit": "kilometers" },                   "name": "Odometer in km"},
     {"id": "DACIA_ODO_V2",       "path": "Trips", "fmt": { "len": 24, "blsb": true,    "max": 16777215, "nullmin": 0,                      "unit": "kilometers" },                           "name": "Odometer",            "suggestedMetric": "odometer"},
-    {"id": "DACIA_743_0207_RAW", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                "unit": "scalar"     },                   "name": "Cluster 0207, raw"},
-    {"id": "DACIA_ODO_CLU",      "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                "unit": "kilometers" },                   "name": "Odometer",          "suggestedMetric": "odometer"}
+    {"id": "DACIA_E_ODO_KM",     "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                "unit": "kilometers" },                   "name": "Odometer",          "suggestedMetric": "odometer"},
+    {"id": "DACIA_743_0207_RAW", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                "unit": "scalar"     },                   "name": "Cluster 0207, raw"}
   ]},
 { "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "020B"}, "freq": 3600,
   "signals": [
@@ -373,8 +372,8 @@
   ]},
 { "hdr": "743", "rax": "763", "din": "C0", "dbg": true, "cmd": {"22": "2006"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_BAT_V",         "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "Battery voltage",      "suggestedMetric": "starterBatteryVoltage"},
-    {"id": "DACIA_BAT_V_12_V_V2", "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "BATTERY VOLTAGE 12 v"}
+    {"id": "DACIA_BAT_V_12_V", "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "BATTERY VOLTAGE 12 v"},
+    {"id": "DACIA_BAT_V",      "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "Battery voltage",      "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "2008"}, "freq": 1,
   "signals": [
@@ -515,7 +514,7 @@
     {"id": "DACIA_CENTRAL_DOOR_LOCKING", "path": "Doors",    "fmt": {"bix": 11,  "len": 1,  "max": 1,                            "unit": "offon"             }, "name": "Central door locking button"},
     {"id": "DACIA_WIPER_STALK_POS",      "path": "Engine",   "fmt": {"bix": 16,  "len": 8,  "max": 255,                          "unit": "scalar"            }, "name": "Wiper stalk position"},
     {"id": "DACIA_WINDSCREEN_WIPER",     "path": "Engine",   "fmt": {"bix": 24,  "len": 8,  "max": 255,                          "unit": "scalar"            }, "name": "Windscreen wiper intermittent setting"},
-    {"id": "DACIA_VSS_745",              "path": "Movement", "fmt": {"bix": 32,  "len": 16, "max": 655,              "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "DACIA_VSS_745",              "path": "Movement", "fmt": {"bix": 32,  "len": 16, "max": 655,              "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed",                             "suggestedMetric": "speed"},
     {"id": "DACIA_REAR_WIPER_REQ",       "path": "Engine",   "fmt": {"bix": 51,  "len": 1,  "max": 1,                            "unit": "offon"             }, "name": "Rear wiper request"},
     {"id": "DACIA_REAR_SCREEN_WIPER",    "path": "Engine",   "fmt": {"bix": 53,  "len": 1,  "max": 1,                            "unit": "offon"             }, "name": "Rear screen wiper parked position"},
     {"id": "DACIA_ENG_OP_PHASE",         "path": "Engine",   "fmt": {"bix": 56,  "len": 8,  "max": 255,                          "unit": "scalar"            }, "name": "Engine operating phase"},
@@ -1080,12 +1079,12 @@
     {"id": "DACIA_AIR_T",                  "path": "Engine",   "fmt": {"bix": 16,  "len": 8,  "max": 119,   "min": -40,    "mul": 5,   "div": 8,      "add": -40,                   "unit": "celsius"           }, "name": "Air temperature"},
     {"id": "DACIA_MANIFOLD_P_7E0",         "path": "Engine",   "fmt": {"bix": 24,  "len": 16, "max": 389,                  "mul": 37,  "div": 6400,   "add": 10.3,                  "unit": "kilopascal"        }, "name": "Manifold pressure",                               "suggestedMetric": "absoluteBoostPressure"},
     {"id": "DACIA_ATMOSPHERIC_P_V2",       "path": "Engine",   "fmt": {"bix": 40,  "len": 8,  "max": 1047,                 "mul": -37, "div": 10,     "add": 1047,                  "unit": "unknown"           }, "name": "Atmospheric pressure"},
-    {"id": "DACIA_RPM_V2",                 "path": "Movement", "fmt": {"bix": 48,  "len": 16, "max": 65535,                                                                         "unit": "rpm"               }, "name": "Engine speed"},
+    {"id": "DACIA_RPM_V2",                 "path": "Movement", "fmt": {"bix": 48,  "len": 16, "max": 65535,                                                                         "unit": "rpm"               }, "name": "Engine speed",                                    "suggestedMetric": "engineSpeed"},
     {"id": "DACIA_IDLE_REGULATION_VLV",    "path": "Engine",   "fmt": {"bix": 64,  "len": 16, "max": 65535,                                                                         "unit": "rpm"               }, "name": "Idle regulation valve reference value"},
     {"id": "DACIA_IDLE_SPD_REFERENCE_7E0", "path": "Movement", "fmt": {"bix": 64,  "len": 16, "max": 32767, "min": -32768,                                            "sign": true, "unit": "rpm"               }, "name": "Idle speed reference"},
     {"id": "DACIA_IDLE_REGULATION_V2",     "path": "Engine",   "fmt": {"bix": 80,  "len": 8,  "max": 4080,                 "mul": 16,                                               "unit": "rpm"               }, "name": "Idle regulation integral correction"},
-    {"id": "DACIA_VSS_7E0_V3",             "path": "Movement", "fmt": {"bix": 88,  "len": 8,  "max": 255,                                                                           "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
-    {"id": "DACIA_VSS_7E0_2",              "path": "Movement", "fmt": {"bix": 96,  "len": 16, "max": 327,   "min": -327,               "div": 100,                    "sign": true, "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "DACIA_VSS_7E0_V3",             "path": "Movement", "fmt": {"bix": 88,  "len": 8,  "max": 255,                                                                           "unit": "kilometersPerHour" }, "name": "Vehicle speed",                                   "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_7E0_2",              "path": "Movement", "fmt": {"bix": 96,  "len": 16, "max": 327,   "min": -327,               "div": 100,                    "sign": true, "unit": "kilometersPerHour" }, "name": "Vehicle speed",                                   "suggestedMetric": "speed"},
     {"id": "DACIA_BOOST_P_7E0",            "path": "Engine",   "fmt": {"bix": 104, "len": 16, "max": 3891,                 "mul": 37,  "div": 640,    "add": 103,                   "unit": "unknown"           }, "name": "Boost pressure"},
     {"id": "DACIA_IGN_ADVANCE_V2",         "path": "Engine",   "fmt": {"bix": 120, "len": 8,  "max": 72,    "min": -23.62, "mul": 3,   "div": 8,      "add": -23.625,               "unit": "degrees"           }, "name": "Ignition advance"},
     {"id": "DACIA_ANTI_KNOCK_CORR",        "path": "Engine",   "fmt": {"bix": 128, "len": 8,  "max": 95.62,                "mul": 3,   "div": 8,                                    "unit": "degrees"           }, "name": "Anti-knock correction"},
@@ -1198,22 +1197,22 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"21": "A7"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_LPG_INJ_CONNECTION",      "path": "Engine",   "fmt": {"bix": 2,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Injection connection, LPG"},
-    {"id": "DACIA_TRACTION_CTRL_V2",        "path": "Engine",   "fmt": {"bix": 5,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Traction control"},
-    {"id": "DACIA_AC_AIR_HEATER",           "path": "Engine",   "fmt": {"bix": 7,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Air heater resistor management, AC"},
-    {"id": "DACIA_WATER_PMP_RELAY",         "path": "Engine",   "fmt": {"bix": 14, "len": 1, "max": 1, "unit": "offon"  }, "name": "Water pump relay"},
-    {"id": "DACIA_AIR_PMP",                 "path": "Engine",   "fmt": {"bix": 15, "len": 1, "max": 1, "unit": "offon"  }, "name": "Air pump"},
-    {"id": "DACIA_OBD_WARN_LIGHT",          "path": "Lights",   "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "offon"  }, "name": "Warning light management, OBD"},
-    {"id": "DACIA_UP_OXYGEN_SENS",          "path": "Engine",   "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "offon"  }, "name": "Upstream oxygen sensor"},
-    {"id": "DACIA_DN_OXYGEN_SENS_V2",       "path": "Engine",   "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "offon"  }, "name": "Downstream oxygen sensor"},
-    {"id": "DACIA_CONTROLLED_CLT_V2",       "path": "Engine",   "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "offon"  }, "name": "Controlled coolant thermostat"},
-    {"id": "DACIA_VSS_CONNECTION_TYPE",     "path": "Movement", "fmt": {"bix": 51, "len": 1, "max": 1, "unit": "offon"  }, "name": "Vehicle speed connection type"},
-    {"id": "DACIA_RICHNESS_REGULATION_7E0", "path": "Engine",   "fmt": {"bix": 72, "len": 1, "max": 1, "unit": "scalar" }, "name": "Richness regulation"},
-    {"id": "DACIA_IDLE_CTRL",               "path": "Engine",   "fmt": {"bix": 73, "len": 1, "max": 1, "unit": "offon"  }, "name": "Idle control"},
-    {"id": "DACIA_DOUBLE_RICHNESS_LOOP",    "path": "Engine",   "fmt": {"bix": 74, "len": 1, "max": 1, "unit": "scalar" }, "name": "Double richness loop"},
-    {"id": "DACIA_PROGRAMMING_THROTTLE",    "path": "Engine",   "fmt": {"bix": 77, "len": 1, "max": 1, "unit": "offon"  }, "name": "Programming throttle limits"},
-    {"id": "DACIA_CYL_1_RECOGNITION",       "path": "Engine",   "fmt": {"bix": 79, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cylinder 1 recognition"},
-    {"id": "DACIA_FLYWHEEL_SIG",            "path": "Tires",    "fmt": {"bix": 80, "len": 1, "max": 1, "unit": "offon"  }, "name": "Flywheel signal"}
+    {"id": "DACIA_LPG_INJ_CONNECTION",         "path": "Engine",   "fmt": {"bix": 2,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Injection connection, LPG"},
+    {"id": "DACIA_TRACTION_CTRL_V2",           "path": "Engine",   "fmt": {"bix": 5,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Traction control"},
+    {"id": "DACIA_AC_AIR_HEATER",              "path": "Engine",   "fmt": {"bix": 7,  "len": 1, "max": 1, "unit": "offon"  }, "name": "Air heater resistor management, AC"},
+    {"id": "DACIA_WATER_PMP_RELAY",            "path": "Engine",   "fmt": {"bix": 14, "len": 1, "max": 1, "unit": "offon"  }, "name": "Water pump relay"},
+    {"id": "DACIA_AIR_PMP",                    "path": "Engine",   "fmt": {"bix": 15, "len": 1, "max": 1, "unit": "offon"  }, "name": "Air pump"},
+    {"id": "DACIA_OBD_WARN_LIGHT",             "path": "Lights",   "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "offon"  }, "name": "Warning light management, OBD"},
+    {"id": "DACIA_UP_OXYGEN_SENS",             "path": "Engine",   "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "offon"  }, "name": "Upstream oxygen sensor"},
+    {"id": "DACIA_DN_OXYGEN_SENS_V2",          "path": "Engine",   "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "offon"  }, "name": "Downstream oxygen sensor"},
+    {"id": "DACIA_CONTROLLED_CLT_V2",          "path": "Engine",   "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "offon"  }, "name": "Controlled coolant thermostat"},
+    {"id": "DACIA_VSS_CONNECTION_TYPE",        "path": "Movement", "fmt": {"bix": 51, "len": 1, "max": 1, "unit": "offon"  }, "name": "Vehicle speed connection type"},
+    {"id": "DACIA_RICHNESS_REGULATION_7E0_V2", "path": "Engine",   "fmt": {"bix": 72, "len": 1, "max": 1, "unit": "scalar" }, "name": "Richness regulation"},
+    {"id": "DACIA_IDLE_CTRL",                  "path": "Engine",   "fmt": {"bix": 73, "len": 1, "max": 1, "unit": "offon"  }, "name": "Idle control"},
+    {"id": "DACIA_DOUBLE_RICHNESS_LOOP",       "path": "Engine",   "fmt": {"bix": 74, "len": 1, "max": 1, "unit": "scalar" }, "name": "Double richness loop"},
+    {"id": "DACIA_PROGRAMMING_THROTTLE",       "path": "Engine",   "fmt": {"bix": 77, "len": 1, "max": 1, "unit": "offon"  }, "name": "Programming throttle limits"},
+    {"id": "DACIA_CYL_1_RECOGNITION",          "path": "Engine",   "fmt": {"bix": 79, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cylinder 1 recognition"},
+    {"id": "DACIA_FLYWHEEL_SIG",               "path": "Tires",    "fmt": {"bix": 80, "len": 1, "max": 1, "unit": "offon"  }, "name": "Flywheel signal"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"21": "A8"}, "freq": 1,
   "signals": [
@@ -1223,11 +1222,11 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"21": "A9"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_INSTANTANEOUS_FUEL",              "path": "Fuel",   "fmt": {           "len": 16, "max": 655,                            "div": 100,                               "unit": "liters"       }, "name": "Instantaneous fuel consumption"},
-    {"id": "DACIA_ADVANCE_AFTER_ANTI",              "path": "Engine", "fmt": {"bix": 16, "len": 8,  "max": 72,   "min": -23.62, "mul": 3,  "div": 8,   "add": -23.625,               "unit": "degrees"      }, "name": "Advance after anti-pinking correction"},
-    {"id": "DACIA_RICHNESS_REGULATION_V2",          "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 100,                 "mul": 20, "div": 51,                                "unit": "percent"      }, "name": "Richness regulation programming offset"},
-    {"id": "DACIA_RICHNESS_REGULATION_PROGRAMMING", "path": "Engine", "fmt": {"bix": 40, "len": 8,  "max": 100,                 "mul": 20, "div": 51,                                "unit": "percent"      }, "name": "Richness regulation programming gain"},
-    {"id": "DACIA_CYL_1_TQ_FAILURE",                "path": "Engine", "fmt": {"bix": 48, "len": 16, "max": 3276, "min": -3276,             "div": 10,                  "sign": true, "unit": "newtonMeters" }, "name": "Cylinder 1 torque failure recognition"}
+    {"id": "DACIA_INSTANTANEOUS_FUEL",                 "path": "Fuel",   "fmt": {           "len": 16, "max": 655,                            "div": 100,                               "unit": "liters"       }, "name": "Instantaneous fuel consumption"},
+    {"id": "DACIA_ADVANCE_AFTER_ANTI",                 "path": "Engine", "fmt": {"bix": 16, "len": 8,  "max": 72,   "min": -23.62, "mul": 3,  "div": 8,   "add": -23.625,               "unit": "degrees"      }, "name": "Advance after anti-pinking correction"},
+    {"id": "DACIA_RICHNESS_REGULATION_V2",             "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 100,                 "mul": 20, "div": 51,                                "unit": "percent"      }, "name": "Richness regulation programming offset"},
+    {"id": "DACIA_RICHNESS_REGULATION_PROGRAMMING_V2", "path": "Engine", "fmt": {"bix": 40, "len": 8,  "max": 100,                 "mul": 20, "div": 51,                                "unit": "percent"      }, "name": "Richness regulation programming gain"},
+    {"id": "DACIA_CYL_1_TQ_FAILURE",                   "path": "Engine", "fmt": {"bix": 48, "len": 16, "max": 3276, "min": -3276,             "div": 10,                  "sign": true, "unit": "newtonMeters" }, "name": "Cylinder 1 torque failure recognition"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"21": "AF"}, "freq": 1,
   "signals": [
@@ -1264,8 +1263,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2003"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_VSS_V2",  "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
-    {"id": "DACIA_VSS_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS",     "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2004"}, "freq": 1,
   "signals": [
@@ -1274,8 +1273,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2005"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_ECU_SUPPLY_V", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "Supply voltage, ECU"},
-    {"id": "DACIA_BAT_V_12_V",   "path": "Battery", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "volts" }, "name": "BATTERY VOLTAGE 12 v"}
+    {"id": "DACIA_ECU_SUPPLY_V",  "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "Supply voltage, ECU"},
+    {"id": "DACIA_BAT_V_12_V_V2", "path": "Battery", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "volts" }, "name": "BATTERY VOLTAGE 12 v"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2006"}, "freq": 30,
   "signals": [
@@ -1651,7 +1650,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20AA"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_MASTERVAC_P_V3", "path": "Engine", "fmt": { "len": 8, "max": 12750, "mul": 50, "unit": "unknown" }, "name": "Mastervac pressure"}
+    {"id": "DACIA_MASTERVAC_P_7E0", "path": "Engine", "fmt": { "len": 8, "max": 12750, "mul": 50, "unit": "unknown" }, "name": "Mastervac pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20AC"}, "freq": 1,
   "signals": [
@@ -1676,11 +1675,11 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20D0"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_RICHNESS_REGULATION_PROGRAMMING_V2", "path": "Engine", "fmt": { "len": 16, "max": 1.33, "div": 98304, "add": 0.666667, "unit": "scalar" }, "name": "Richness regulation programming gain"}
+    {"id": "DACIA_RICHNESS_REGULATION_PROGRAMMING", "path": "Engine", "fmt": { "len": 16, "max": 1.33, "div": 98304, "add": 0.666667, "unit": "scalar" }, "name": "Richness regulation programming gain"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20D1"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_RICHNESS_REGULATION_V3", "path": "Engine", "fmt": { "len": 16, "max": 0.0999, "min": -0.1, "mul": 0.0000030518, "add": -0.1, "unit": "milliseconds" }, "name": "Richness regulation programming offset"}
+    {"id": "DACIA_RICHNESS_REGULATION_7E0", "path": "Engine", "fmt": { "len": 16, "max": 0.0999, "min": -0.1, "mul": 0.0000030518, "add": -0.1, "unit": "milliseconds" }, "name": "Richness regulation programming offset"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "20DC"}, "freq": 1,
   "signals": [
@@ -2248,7 +2247,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "24C3"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_BOOST_P_WASTEGATE_CTRL_V2", "path": "Engine", "fmt": { "len": 16, "max": 50, "min": -49.99, "mul": 20, "div": 13107, "add": -49.999237, "unit": "percent" }, "name": "Boost pressure wastegate control"}
+    {"id": "DACIA_BOOST_P_WASTEGATE_CTRL", "path": "Engine", "fmt": { "len": 16, "max": 50, "min": -49.99, "mul": 20, "div": 13107, "add": -49.999237, "unit": "percent" }, "name": "Boost pressure wastegate control"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "24C4"}, "freq": 1,
   "signals": [
@@ -2699,7 +2698,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "2894"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_MASTERVAC_P_7E0", "path": "Engine", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Mastervac pressure"}
+    {"id": "DACIA_MASTERVAC_P_7E0_V2", "path": "Engine", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Mastervac pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2897"}, "freq": 1,
   "signals": [
@@ -2911,7 +2910,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F42F"}, "freq": 30,
   "signals": [
-    {"id": "DACIA_FLI_7E0", "path": "Fuel", "fmt": { "len": 8, "max": 100, "mul": 20, "div": 51, "unit": "percent" }, "name": "Fuel level"}
+    {"id": "DACIA_FLI_7E0", "path": "Fuel", "fmt": { "len": 8, "max": 100, "mul": 20, "div": 51, "unit": "percent" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F432"}, "freq": 1,
   "signals": [
@@ -3088,7 +3087,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FD99"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_ECT_7E0", "path": "Engine", "fmt": { "len": 16, "max": 255, "min": -256, "div": 128, "sign": true, "unit": "celsius" }, "name": "Coolant temperature"}
+    {"id": "DACIA_ECT_7E0", "path": "Engine", "fmt": { "len": 16, "max": 255, "min": -256, "div": 128, "sign": true, "unit": "celsius" }, "name": "Coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FD9E"}, "freq": 1,
   "signals": [
@@ -3236,7 +3235,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FE1D"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_BOOST_P_WASTEGATE_CTRL", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Boost pressure wastegate control"}
+    {"id": "DACIA_BOOST_P_WASTEGATE_CTRL_V2", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Boost pressure wastegate control"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FE25"}, "freq": 1,
   "signals": [
@@ -3295,7 +3294,7 @@
   "signals": [
     {"id": "DACIA_OIL_P",                "path": "Engine",       "fmt": {"bix": 32,  "len": 8, "max": 12.75,                         "div": 20,              "unit": "bars"         }, "name": "Oil pressure"},
     {"id": "DACIA_GEARBOX_OIL_P_SENS_V", "path": "Battery",      "fmt": {"bix": 40,  "len": 8, "max": 4998,               "mul": 98, "div": 5,               "unit": "millivolts"   }, "name": "Gearbox oil pressure sensor voltage"},
-    {"id": "DACIA_GEARBOX_OIL_T",        "path": "Transmission", "fmt": {"bix": 48,  "len": 8, "max": 205,   "min": -50,                        "add": -50,  "unit": "celsius"      }, "name": "Gearbox oil temperature"},
+    {"id": "DACIA_GEARBOX_OIL_T",        "path": "Transmission", "fmt": {"bix": 48,  "len": 8, "max": 205,   "min": -50,                        "add": -50,  "unit": "celsius"      }, "name": "Gearbox oil temperature",                "suggestedMetric": "transmissionFluidTemperature"},
     {"id": "DACIA_GEARBOX_OIL_T_SENS_V", "path": "Battery",      "fmt": {"bix": 56,  "len": 8, "max": 4998,               "mul": 98, "div": 5,               "unit": "millivolts"   }, "name": "Gearbox oil temperature sensor voltage"},
     {"id": "DACIA_STANDARD_PEDAL_POS",   "path": "Engine",       "fmt": {"bix": 72,  "len": 8, "max": 99.6,               "mul": 25, "div": 64,              "unit": "percent"      }, "name": "Standard pedal position"},
     {"id": "DACIA_ROUGH_PEDAL_POS",      "path": "Engine",       "fmt": {"bix": 88,  "len": 8, "max": 99.6,               "mul": 25, "div": 64,              "unit": "percent"      }, "name": "Rough pedal position"},
@@ -3319,17 +3318,17 @@
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "A6"}, "freq": 5,
   "signals": [
     {"id": "DACIA_BRAKE_PEDAL_7E1",   "path": "Control",      "fmt": {"bix": 64,  "len": 8,  "max": 255,                                                   "unit": "scalar"  }, "name": "Brake pedal"},
-    {"id": "DACIA_GEARBOX_OIL_T_7E1", "path": "Transmission", "fmt": {"bix": 248, "len": 8,  "max": 215, "min": -40,             "add": -40,               "unit": "celsius" }, "name": "Gearbox oil temperature"},
+    {"id": "DACIA_GEARBOX_OIL_T_7E1", "path": "Transmission", "fmt": {"bix": 248, "len": 8,  "max": 215, "min": -40,             "add": -40,               "unit": "celsius" }, "name": "Gearbox oil temperature", "suggestedMetric": "transmissionFluidTemperature"},
     {"id": "DACIA_SELECTION_POS",     "path": "Engine",       "fmt": {"bix": 288, "len": 16, "max": 511, "min": -512, "div": 64,             "sign": true, "unit": "percent" }, "name": "Selection position"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "din": "C0", "dbg": true, "cmd": {"21": "A7"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_RPM_V3",              "path": "Movement",     "fmt": {            "len": 16, "max": 16383, "min": -16384, "div": 2,               "sign": true, "unit": "rpm"               }, "name": "Engine speed"},
+    {"id": "DACIA_RPM_V3",              "path": "Movement",     "fmt": {            "len": 16, "max": 16383, "min": -16384, "div": 2,               "sign": true, "unit": "rpm"               }, "name": "Engine speed",          "suggestedMetric": "engineSpeed"},
     {"id": "DACIA_GEARBOX_INPUT_2_SPD", "path": "Transmission", "fmt": {"bix": 32,  "len": 16, "max": 16383, "min": -16384, "div": 2,               "sign": true, "unit": "rpm"               }, "name": "Gearbox input 2 speed"},
     {"id": "DACIA_CLU_1_T",             "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 8191,  "min": -8192,  "div": 4,               "sign": true, "unit": "celsius"           }, "name": "Clutch 1 temperature"},
-    {"id": "DACIA_VSS_7E1",             "path": "Movement",     "fmt": {"bix": 80,  "len": 16, "max": 655,                  "div": 100,                           "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "DACIA_VSS_7E1",             "path": "Movement",     "fmt": {"bix": 80,  "len": 16, "max": 655,                  "div": 100,                           "unit": "kilometersPerHour" }, "name": "Vehicle speed",         "suggestedMetric": "speed"},
     {"id": "DACIA_CLU_2_T",             "path": "Transmission", "fmt": {"bix": 80,  "len": 16, "max": 8191,  "min": -8192,  "div": 4,               "sign": true, "unit": "celsius"           }, "name": "Clutch 2 temperature"},
-    {"id": "DACIA_RPM_7E1",             "path": "Movement",     "fmt": {"bix": 104, "len": 16, "max": 8191,                 "div": 8,                             "unit": "rpm"               }, "name": "Engine speed"},
+    {"id": "DACIA_RPM_7E1",             "path": "Movement",     "fmt": {"bix": 104, "len": 16, "max": 8191,                 "div": 8,                             "unit": "rpm"               }, "name": "Engine speed",          "suggestedMetric": "engineSpeed"},
     {"id": "DACIA_BAT_V_12_V_7E1",      "path": "Battery",      "fmt": {"bix": 112, "len": 8,  "max": 255,                                                        "unit": "volts"             }, "name": "BATTERY VOLTAGE 12 v"},
     {"id": "DACIA_WATER_T_7E1",         "path": "Engine",       "fmt": {"bix": 120, "len": 8,  "max": 205,   "min": -50,                "add": -50,               "unit": "celsius"           }, "name": "Water temperature"},
     {"id": "DACIA_CLU_1",               "path": "Transmission", "fmt": {"bix": 120, "len": 8,  "max": 255,                                                        "unit": "scalar"            }, "name": "Clutch 1"},
@@ -3349,7 +3348,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "0004"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_RPM_7E1_V2", "path": "Movement", "fmt": { "len": 16, "max": 16383, "min": -16384, "div": 2, "sign": true, "unit": "rpm" }, "name": "Engine speed"}
+    {"id": "DACIA_RPM_7E1_V2", "path": "Movement", "fmt": { "len": 16, "max": 16383, "min": -16384, "div": 2, "sign": true, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "0005"}, "freq": 30,
   "signals": [
@@ -3505,7 +3504,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "004C"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_7E1_V2", "path": "Movement", "fmt": { "len": 16, "max": 511, "min": -511, "mul": 781, "div": 50000, "sign": true, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_7E1_V2", "path": "Movement", "fmt": { "len": 16, "max": 511, "min": -511, "mul": 781, "div": 50000, "sign": true, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "004D"}, "freq": 0.25,
   "signals": [
@@ -3573,7 +3572,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "110B"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_7E1_2", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_7E1_2", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "110D"}, "freq": 0.25,
   "signals": [
@@ -3585,7 +3584,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1111"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_RPM_7E1_2", "path": "Movement", "fmt": { "len": 8, "max": 8160, "mul": 32, "unit": "rpm" }, "name": "Engine speed"}
+    {"id": "DACIA_RPM_7E1_2", "path": "Movement", "fmt": { "len": 8, "max": 8160, "mul": 32, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1113"}, "freq": 1,
   "signals": [
@@ -3613,7 +3612,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1121"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_GEARBOX_OIL_T_7E1_2", "path": "Transmission", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Gearbox oil temperature"}
+    {"id": "DACIA_GEARBOX_OIL_T_7E1_2", "path": "Transmission", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Gearbox oil temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1127"}, "freq": 1,
   "signals": [
@@ -4168,7 +4167,7 @@
   ]},
 { "hdr": "7E4", "rax": "7EC", "din": "C0", "dbg": true, "cmd": {"22": "2003"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_7E4", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_7E4", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "din": "C0", "dbg": true, "cmd": {"22": "2005"}, "freq": 5,
   "signals": [
@@ -4336,7 +4335,7 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1102"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_DADA_2", "path": "Movement", "fmt": { "len": 8, "max": 510, "mul": 2, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_DADA_2", "path": "Movement", "fmt": { "len": 8, "max": 510, "mul": 2, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1103"}, "freq": 5,
   "signals": [
@@ -4372,11 +4371,11 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "111F"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_OIL_T", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Oil temperature"}
+    {"id": "DACIA_OIL_T", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1123"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_SHORT_TERM_FUEL_TRIM", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Short term fuel trim"}
+    {"id": "DACIA_SHORT_TERM_FUEL_TRIM", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Short term fuel trim", "suggestedMetric": "shortTermFuelTrim"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1125"}, "freq": 1,
   "signals": [
@@ -4444,7 +4443,7 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1201"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_RPM_2", "path": "Movement", "fmt": { "len": 16, "max": 819187, "mul": 25, "div": 2, "unit": "rpm" }, "name": "Engine speed"}
+    {"id": "DACIA_RPM_2", "path": "Movement", "fmt": { "len": 16, "max": 819187, "mul": 25, "div": 2, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "1208"}, "freq": 1,
   "signals": [
@@ -4555,8 +4554,8 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "2003"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_VSS_V3",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
-    {"id": "DACIA_VSS_DADA", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_V2",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_DADA", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "2005"}, "freq": 10,
   "signals": [
@@ -5150,7 +5149,7 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "F40C"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_RPM_DADA", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine speed"}
+    {"id": "DACIA_RPM_DADA", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9129"}, "freq": 1,
   "signals": [
