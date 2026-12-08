@@ -36,7 +36,8 @@
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B04"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS",     "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B06"}, "freq": 1,
   "signals": [
@@ -1258,11 +1259,12 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "2002"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_RPM", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine speed"}
+    {"id": "DACIA_RPM",         "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine speed",         "suggestedMetric": "engineSpeed"},
+    {"id": "DACIA_CURRENT_RPM", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Current engine speed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2003"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_VSS",     "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_V2",  "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
     {"id": "DACIA_VSS_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2004"}, "freq": 1,
@@ -1509,7 +1511,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2050"}, "freq": 0.25,
   "signals": [
-    {"id": "DACIA_VSS_7E0_V2", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DACIA_VSS_7E0_V2",        "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed",           "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_DISPLAYED_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed displayed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2051"}, "freq": 0.25,
   "signals": [
@@ -4552,7 +4555,7 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "2003"}, "freq": 1,
   "signals": [
-    {"id": "DACIA_VSS_V2",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
+    {"id": "DACIA_VSS_V3",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"},
     {"id": "DACIA_VSS_DADA", "path": "Movement", "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "2005"}, "freq": 10,
@@ -5011,7 +5014,7 @@
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "3042"}, "freq": 5,
   "signals": [
-    {"id": "DACIA_HV_A_3042",     "path": "Battery", "fmt": { "len": 16, "max": 16383.75, "min": -16383.75, "div": 2, "add": -16383.75, "unit": "amps"   }, "name": "High voltage battery current"},
+    {"id": "DACIA_HV_A_3042",     "path": "Battery", "fmt": { "len": 16, "max": 16383.75, "min": -16383.75, "div": 2, "add": -16383.75, "unit": "amps"   }, "name": "High voltage battery current",      "suggestedMetric": "tractionBatteryCurrent"},
     {"id": "DACIA_HV_A_3042_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535,                                                  "unit": "scalar" }, "name": "High voltage battery current, raw"}
   ]},
 { "hdr": "DADA", "rax": "DA", "dbg": true, "cmd": {"22": "3045"}, "freq": 5,
